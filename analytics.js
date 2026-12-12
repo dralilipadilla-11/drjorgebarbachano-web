@@ -17,12 +17,12 @@
 (function () {
   'use strict';
 
-  var GA4_ID = '';
-  var ADS_ID = '';
+  var GA4_ID = 'G-2LEMGCL9T5';
+  var ADS_ID = 'AW-854613006';
   var ADS_LABELS = {
-    calendly_booked: '',
-    whatsapp_click: '',
-    calendly_click: ''
+    calendly_booked: 'dGydCKmJ4qMdEI64wZcD',  // "Cita agendada – Calendly" (Reservar cita)
+    whatsapp_click: 'U5TSCKaJ4qMdEI64wZcD',   // "WhatsApp – contacto" (Contacto)
+    calendly_click: ''                        // solo GA4: un clic a Calendly no es una cita
   };
 
   var params = new URLSearchParams(window.location.search);
@@ -62,7 +62,9 @@
   window.gtag = function () { window.dataLayer.push(arguments); };
   gtag('js', new Date());
   if (GA4_ID) gtag('config', GA4_ID, { market: market });
-  if (ADS_ID) gtag('config', ADS_ID);
+  // Salud: sin listas de remarketing ni personalización (política de Google Ads
+  // para temas de salud). La medición de conversiones no se ve afectada.
+  if (ADS_ID) gtag('config', ADS_ID, { allow_ad_personalization_signals: false });
 
   var s = document.createElement('script');
   s.async = true;

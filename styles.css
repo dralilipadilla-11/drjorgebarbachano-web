@@ -529,7 +529,7 @@ p { text-wrap: pretty; }
 .faq summary {
   list-style: none; cursor: pointer;
   display: flex; gap: var(--sp-4); align-items: flex-start; justify-content: space-between;
-  font-family: var(--f-serif); font-weight: 600; font-size: 1.2rem; line-height: 1.25;
+  font-family: var(--f-serif); color: var(--jb-carbon); font-weight: 600; font-size: 1.2rem; line-height: 1.25;
 }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after {

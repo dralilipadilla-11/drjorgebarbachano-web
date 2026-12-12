@@ -107,7 +107,49 @@
     }
   }
 
-  /* ---------- 5. Año del footer ---------- */
+  /* ---------- 5. Calendly como ventana emergente ----------
+     Abierto en otra pestaña, la cita confirmada no se puede medir. En ventana
+     sobre la página, Calendly avisa "event_scheduled" y analytics.js lo cuenta
+     como conversión. Si el script no carga, el enlace abre normal. */
+  var calReady = null;
+
+  function ensureCalendly() {
+    if (calReady) return calReady;
+    calReady = new Promise(function (resolve, reject) {
+      if (window.Calendly) return resolve();
+      if (!document.querySelector('link[href*="assets.calendly.com"]')) {
+        var css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = 'https://assets.calendly.com/assets/external/widget.css';
+        document.head.appendChild(css);
+      }
+      var js = document.querySelector('script[src*="assets.calendly.com"]');
+      if (!js) {
+        js = document.createElement('script');
+        js.src = 'https://assets.calendly.com/assets/external/widget.js';
+        js.async = true;
+        document.body.appendChild(js);
+      }
+      js.addEventListener('load', function () { resolve(); });
+      js.addEventListener('error', reject);
+      setTimeout(function () { window.Calendly ? resolve() : reject(); }, 6000);
+    });
+    return calReady;
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="calendly.com"]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var href = a.href;
+    ensureCalendly().then(function () {
+      window.Calendly.initPopupWidget({ url: href });
+    }).catch(function () {
+      window.open(href, '_blank', 'noopener');
+    });
+  });
+
+  /* ---------- 6. Año del footer ---------- */
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 })();

@@ -10,7 +10,7 @@
   var out = document.getElementById('quizResult');
   if (!form || !out) return;
 
-  var BOOK = 'https://calendly.com/drjorgebarbachano?utm_source=web&utm_medium=quiz-';
+  var BOOK = 'https://calendly.com/drjorgebarbachano/online-consultation-breath-functional-rhinoplasty?utm_source=web&utm_medium=quiz-';
 
   var RESULTS = {
     nose: {
